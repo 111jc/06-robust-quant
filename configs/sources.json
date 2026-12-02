@@ -1,0 +1,10 @@
+{
+  "cache/models/f16.gguf": ["https://huggingface.co/mradermacher/pythia-70m-deduped-GGUF/resolve/de94e2866e79534ca28e66593069e941988ac217/pythia-70m-deduped.f16.gguf?download=true","42091c0d594531811b766e7de82dffe6519a57444d6dd18a5f23b5f39c65d3c9"],
+  "cache/tools/backend.zip": ["https://codeload.github.com/ggml-org/llama.cpp/zip/171527522610996f5f0acf12334e185156ca8f44","2e7934d0f2803efc9e541cd96ee1f277a9ed1db66ed876cf7a5fc5240b37c8a0"],
+  "cache/tools/llama-win.zip": ["https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-win-cpu-x64.zip","44b70b20f3374eec3d16a002beceefef33cc3565678caeb3eea5f6cacba61836"],
+  "cache/tools/lean.zip": ["https://github.com/leanprover/lean4/releases/download/v4.11.0/lean-4.11.0-windows.zip","0d36d03479e1de2e0f6416bff17d3c1ad6734ec0da95f746054db8e29c8783b9"],
+  "cache/sources/wiki": ["https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet","e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"],
+  "cache/sources/zh": ["https://codeload.github.com/python/python-docs-zh-cn/zip/6af4d9980285f7c779e808103234bb2ad1d9a013","b3030a258a223dd77c997805d03c310cf3dadd9f3e5e4187f832db8d71b4c680"],
+  "cache/sources/cpython": ["https://codeload.github.com/python/cpython/zip/067145177975eadd61a0c907d0d177f7b6a5a3de","68986671f4c750580f5c3e8afd3cc6ae7b5ffba3f0b655874079af166cf79136"],
+  "cache/sources/books": ["https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/gutenberg.zip","2d3c3ab548c653944310f37f536443ec85d0a0ad855fcae217a0c9efdce2d611"]
+}

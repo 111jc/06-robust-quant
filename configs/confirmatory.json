@@ -1,0 +1,6 @@
+{
+  "name": "confirmatory", "cal_per_domain": 24, "dev_per_domain": 5, "test_per_domain": 96,
+  "ood_books": 18, "context": 128, "input_tokens": 64, "score_tokens": 48,
+  "threads": 4, "bootstrap": 20000, "bootstrap_seed": 20261202, "mc_draws": 10,
+  "mc_seed": 61703, "tail_gamma": 10, "bench_rounds": 15, "decode_tokens": 16
+}
