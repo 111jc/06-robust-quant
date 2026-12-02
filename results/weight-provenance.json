@@ -1,0 +1,28 @@
+{
+  "publisher_revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+  "url": "https://huggingface.co/EleutherAI/pythia-70m-deduped/resolve/e93a9faa9c77e5d09219f6c868bfc7a1bd65593c/model.safetensors?download=true",
+  "safetensors_sha256": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd",
+  "f16_gguf_sha256": "42091c0d594531811b766e7de82dffe6519a57444d6dd18a5f23b5f39c65d3c9",
+  "checked_stored_tensors": 76,
+  "elementwise_equal": true,
+  "publisher_only_buffers": [
+    "gpt_neox.layers.0.attention.bias",
+    "gpt_neox.layers.0.attention.masked_bias",
+    "gpt_neox.layers.0.attention.rotary_emb.inv_freq",
+    "gpt_neox.layers.1.attention.bias",
+    "gpt_neox.layers.1.attention.masked_bias",
+    "gpt_neox.layers.1.attention.rotary_emb.inv_freq",
+    "gpt_neox.layers.2.attention.bias",
+    "gpt_neox.layers.2.attention.masked_bias",
+    "gpt_neox.layers.2.attention.rotary_emb.inv_freq",
+    "gpt_neox.layers.3.attention.bias",
+    "gpt_neox.layers.3.attention.masked_bias",
+    "gpt_neox.layers.3.attention.rotary_emb.inv_freq",
+    "gpt_neox.layers.4.attention.bias",
+    "gpt_neox.layers.4.attention.masked_bias",
+    "gpt_neox.layers.4.attention.rotary_emb.inv_freq",
+    "gpt_neox.layers.5.attention.bias",
+    "gpt_neox.layers.5.attention.masked_bias",
+    "gpt_neox.layers.5.attention.rotary_emb.inv_freq"
+  ]
+}

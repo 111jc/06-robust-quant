@@ -1,0 +1,2 @@
+'MeasuredPilot.selected_by_enumeration' does not depend on any axioms
+'MeasuredPilot.optimal' depends on axioms: [propext, Quot.sound]

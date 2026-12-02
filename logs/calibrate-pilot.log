@@ -1,0 +1,28 @@
+cal s0-3 4.02s
+cal s0-4 3.76s
+cal s0-6 3.34s
+cal s1-3 3.76s
+cal s1-4 3.08s
+cal s1-6 3.26s
+cal s2-3 4.68s
+cal s2-4 4.31s
+cal s2-6 4.33s
+cal s3-3 4.05s
+cal s3-4 4.67s
+cal s3-6 4.57s
+cal s4-3 5.02s
+cal s4-4 4.43s
+cal s4-6 4.56s
+cal s5-3 4.61s
+cal s5-4 4.62s
+cal s5-6 5.02s
+cal pair01 6.44s
+cal pair23 4.60s
+cal pair45 3.54s
+cal exterior 2.83s
+mean-field layer 0, distinct prefixes 1
+mean-field layer 1, distinct prefixes 3
+mean-field layer 2, distinct prefixes 3
+mean-field layer 3, distinct prefixes 3
+mean-field layer 4, distinct prefixes 3
+mean-field layer 5, distinct prefixes 3

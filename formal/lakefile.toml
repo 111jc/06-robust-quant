@@ -1,0 +1,12 @@
+name = "robustquant"
+version = "0.1.0"
+defaultTargets = ["RobustQuant", "MeasuredPilot", "MeasuredConfirmatory"]
+
+[[lean_lib]]
+name = "RobustQuant"
+
+[[lean_lib]]
+name = "MeasuredPilot"
+
+[[lean_lib]]
+name = "MeasuredConfirmatory"

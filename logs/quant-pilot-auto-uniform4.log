@@ -1,0 +1,160 @@
+load_backend: loaded RPC backend from D:\大模型研究\06-robust-quant\cache\bin\ggml-rpc.dll
+load_backend: loaded CPU backend from D:\大模型研究\06-robust-quant\cache\bin\ggml-cpu-zen4.dll
+version: 1.1.0-dev (build 12774, commit 171527522)
+built with Clang 22.1.8 for Windows x86_64
+llama_quantize: quantizing 'cache/models/f16.gguf' to 'cache/pilot/auto-uniform4.gguf' as F16 using 4 threads
+llama_model_loader: loaded meta data with 35 key-value pairs and 76 tensors from cache/models/f16.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = gptneox
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Pythia 70m Deduped
+llama_model_loader: - kv   3:                           general.finetune str              = deduped
+llama_model_loader: - kv   4:                           general.basename str              = pythia
+llama_model_loader: - kv   5:                         general.size_label str              = 70M
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                               general.tags arr[str,3]       = ["pytorch", "causal-lm", "pythia"]
+llama_model_loader: - kv   8:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv   9:                           general.datasets arr[str,1]       = ["EleutherAI/the_pile_deduplicated"]
+llama_model_loader: - kv  10:                     gptneox.context_length u32              = 2048
+llama_model_loader: - kv  11:                   gptneox.embedding_length u32              = 512
+llama_model_loader: - kv  12:                        gptneox.block_count u32              = 6
+llama_model_loader: - kv  13:                gptneox.feed_forward_length u32              = 2048
+llama_model_loader: - kv  14:               gptneox.rope.dimension_count u32              = 16
+llama_model_loader: - kv  15:               gptneox.attention.head_count u32              = 8
+llama_model_loader: - kv  16:              gptneox.use_parallel_residual bool             = true
+llama_model_loader: - kv  17:       gptneox.attention.layer_norm_epsilon f32              = 0.000010
+llama_model_loader: - kv  18:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  19:                         tokenizer.ggml.pre str              = olmo
+llama_model_loader: - kv  20:                      tokenizer.ggml.tokens arr[str,50304]   = ["<|endoftext|>", "<|padding|>", "!",...
+llama_model_loader: - kv  21:                  tokenizer.ggml.token_type arr[i32,50304]   = [3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  22:                      tokenizer.ggml.merges arr[str,50009]   = ["Ġ Ġ", "Ġ t", "Ġ a", "h e", "i n...
+llama_model_loader: - kv  23:                tokenizer.ggml.bos_token_id u32              = 0
+llama_model_loader: - kv  24:                tokenizer.ggml.eos_token_id u32              = 0
+llama_model_loader: - kv  25:            tokenizer.ggml.unknown_token_id u32              = 0
+llama_model_loader: - kv  26:               general.quantization_version u32              = 2
+llama_model_loader: - kv  27:                          general.file_type u32              = 1
+llama_model_loader: - kv  28:                                general.url str              = https://huggingface.co/mradermacher/p...
+llama_model_loader: - kv  29:              mradermacher.quantize_version str              = 2
+llama_model_loader: - kv  30:                  mradermacher.quantized_by str              = mradermacher
+llama_model_loader: - kv  31:                  mradermacher.quantized_at str              = 2024-09-08T04:02:00+02:00
+llama_model_loader: - kv  32:                  mradermacher.quantized_on str              = backup1
+llama_model_loader: - kv  33:                         general.source.url str              = https://huggingface.co/EleutherAI/pyt...
+llama_model_loader: - kv  34:                  mradermacher.convert_type str              = hf
+llama_model_loader: - type  f32:   50 tensors
+llama_model_loader: - type  f16:   26 tensors
+llama_model_quantize_impl: have importance matrix data with 25 entries - 25 activations and 25 statistics
+llama_model_quantize_impl: computing tensor quantization mix to achieve file size 45.94 MiB
+	target_bpw_type: using cache/pilot/auto-state (data for 26 tensors loaded)
+	target_bpw_type: saved target progress for 26 tensors to cache/pilot/auto-state
+	target_bpw_type: tensor quantization mix:
+	target_bpw_type:                                 output.weight ⬆︎	    q2_K, 	2.6250 bpw,	error: 15.1624
+	target_bpw_type:                             token_embd.weight -	    q6_K, 	6.5625 bpw,	error: 22.3897
+	target_bpw_type:                      blk.0.attn_output.weight -	    q6_K, 	6.5625 bpw,	error: 0.1243
+	target_bpw_type:                         blk.0.attn_qkv.weight -	    q6_K, 	6.5625 bpw,	error: 0.2803
+	target_bpw_type:                         blk.0.ffn_down.weight ⬆︎	    q6_K, 	6.5625 bpw,	error: 0.1516
+	target_bpw_type:                           blk.0.ffn_up.weight -	    q6_K, 	6.5625 bpw,	error: 0.4266
+	target_bpw_type:                      blk.1.attn_output.weight -	    q6_K, 	6.5625 bpw,	error: 0.1970
+	target_bpw_type:                         blk.1.attn_qkv.weight -	    q6_K, 	6.5625 bpw,	error: 0.3550
+	target_bpw_type:                         blk.1.ffn_down.weight ⬆︎	    q6_K, 	6.5625 bpw,	error: 0.2208
+	target_bpw_type:                           blk.1.ffn_up.weight -	    q6_K, 	6.5625 bpw,	error: 0.6993
+	target_bpw_type:                      blk.2.attn_output.weight -	    q6_K, 	6.5625 bpw,	error: 0.2392
+	target_bpw_type:                         blk.2.attn_qkv.weight -	    q6_K, 	6.5625 bpw,	error: 0.3290
+	target_bpw_type:                         blk.2.ffn_down.weight ⬆︎	    q8_0, 	8.5000 bpw,	error: 0.0381
+	target_bpw_type:                           blk.2.ffn_up.weight -	    q6_K, 	6.5625 bpw,	error: 0.5462
+	target_bpw_type:                      blk.3.attn_output.weight -	    q6_K, 	6.5625 bpw,	error: 0.2576
+	target_bpw_type:                         blk.3.attn_qkv.weight -	    q6_K, 	6.5625 bpw,	error: 0.4940
+	target_bpw_type:                         blk.3.ffn_down.weight ⬆︎	    q8_0, 	8.5000 bpw,	error: 0.0510
+	target_bpw_type:                           blk.3.ffn_up.weight -	    q6_K, 	6.5625 bpw,	error: 0.5999
+	target_bpw_type:                      blk.4.attn_output.weight -	    q6_K, 	6.5625 bpw,	error: 0.1880
+	target_bpw_type:                         blk.4.attn_qkv.weight -	    q8_0, 	8.5000 bpw,	error: 0.1369
+	target_bpw_type:                         blk.4.ffn_down.weight ⬆︎	    q8_0, 	8.5000 bpw,	error: 0.0762
+	target_bpw_type:                           blk.4.ffn_up.weight -	    q6_K, 	6.5625 bpw,	error: 0.7350
+	target_bpw_type:                      blk.5.attn_output.weight -	    q6_K, 	6.5625 bpw,	error: 0.0166
+	target_bpw_type:                         blk.5.attn_qkv.weight -	    q8_0, 	8.5000 bpw,	error: 0.0703
+	target_bpw_type:                         blk.5.ffn_down.weight ⬆︎	    q6_K, 	6.5625 bpw,	error: 0.0957
+	target_bpw_type:                           blk.5.ffn_up.weight -	    q6_K, 	6.5625 bpw,	error: 0.7027
+load_imatrix: imatrix datasets=['cache/pilot/imatrix-input.txt']
+load_imatrix: loaded 25 importance matrix entries from cache/pilot/imatrix.gguf computed on 18 chunks
+[   1/  76] output.weight                        - [   512,  50304,      1,      1], type =    f16, converting to    q2_K size = 49.12 MiB -> 8.06 MiB
+[   2/  76] output_norm.bias                     - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[   3/  76] output_norm.weight                   - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[   4/  76] token_embd.weight                    - [   512,  50304,      1,      1], type =    f16, 
+====== llama_model_quantize_impl: did not find imatrix data for token_embd.weight
+converting to    q6_K size = 49.12 MiB -> 20.15 MiB
+[   5/  76] blk.0.attn_norm.bias                 - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[   6/  76] blk.0.attn_norm.weight               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[   7/  76] blk.0.attn_output.bias               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[   8/  76] blk.0.attn_output.weight             - [   512,    512,      1,      1], type =    f16, converting to    q6_K size = 0.50 MiB -> 0.21 MiB
+[   9/  76] blk.0.attn_qkv.bias                  - [  1536,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  10/  76] blk.0.attn_qkv.weight                - [   512,   1536,      1,      1], type =    f16, converting to    q6_K size = 1.50 MiB -> 0.62 MiB
+[  11/  76] blk.0.ffn_down.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  12/  76] blk.0.ffn_down.weight                - [  2048,    512,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+[  13/  76] blk.0.ffn_norm.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  14/  76] blk.0.ffn_norm.weight                - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  15/  76] blk.0.ffn_up.bias                    - [  2048,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  16/  76] blk.0.ffn_up.weight                  - [   512,   2048,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+[  17/  76] blk.1.attn_norm.bias                 - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  18/  76] blk.1.attn_norm.weight               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  19/  76] blk.1.attn_output.bias               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  20/  76] blk.1.attn_output.weight             - [   512,    512,      1,      1], type =    f16, converting to    q6_K size = 0.50 MiB -> 0.21 MiB
+[  21/  76] blk.1.attn_qkv.bias                  - [  1536,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  22/  76] blk.1.attn_qkv.weight                - [   512,   1536,      1,      1], type =    f16, converting to    q6_K size = 1.50 MiB -> 0.62 MiB
+[  23/  76] blk.1.ffn_down.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  24/  76] blk.1.ffn_down.weight                - [  2048,    512,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+[  25/  76] blk.1.ffn_norm.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  26/  76] blk.1.ffn_norm.weight                - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  27/  76] blk.1.ffn_up.bias                    - [  2048,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  28/  76] blk.1.ffn_up.weight                  - [   512,   2048,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+[  29/  76] blk.2.attn_norm.bias                 - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  30/  76] blk.2.attn_norm.weight               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  31/  76] blk.2.attn_output.bias               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  32/  76] blk.2.attn_output.weight             - [   512,    512,      1,      1], type =    f16, converting to    q6_K size = 0.50 MiB -> 0.21 MiB
+[  33/  76] blk.2.attn_qkv.bias                  - [  1536,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  34/  76] blk.2.attn_qkv.weight                - [   512,   1536,      1,      1], type =    f16, converting to    q6_K size = 1.50 MiB -> 0.62 MiB
+[  35/  76] blk.2.ffn_down.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  36/  76] blk.2.ffn_down.weight                - [  2048,    512,      1,      1], type =    f16, converting to    q8_0 size = 2.00 MiB -> 1.06 MiB
+[  37/  76] blk.2.ffn_norm.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  38/  76] blk.2.ffn_norm.weight                - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  39/  76] blk.2.ffn_up.bias                    - [  2048,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  40/  76] blk.2.ffn_up.weight                  - [   512,   2048,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+[  41/  76] blk.3.attn_norm.bias                 - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  42/  76] blk.3.attn_norm.weight               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  43/  76] blk.3.attn_output.bias               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  44/  76] blk.3.attn_output.weight             - [   512,    512,      1,      1], type =    f16, converting to    q6_K size = 0.50 MiB -> 0.21 MiB
+[  45/  76] blk.3.attn_qkv.bias                  - [  1536,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  46/  76] blk.3.attn_qkv.weight                - [   512,   1536,      1,      1], type =    f16, converting to    q6_K size = 1.50 MiB -> 0.62 MiB
+[  47/  76] blk.3.ffn_down.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  48/  76] blk.3.ffn_down.weight                - [  2048,    512,      1,      1], type =    f16, converting to    q8_0 size = 2.00 MiB -> 1.06 MiB
+[  49/  76] blk.3.ffn_norm.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  50/  76] blk.3.ffn_norm.weight                - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  51/  76] blk.3.ffn_up.bias                    - [  2048,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  52/  76] blk.3.ffn_up.weight                  - [   512,   2048,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+[  53/  76] blk.4.attn_norm.bias                 - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  54/  76] blk.4.attn_norm.weight               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  55/  76] blk.4.attn_output.bias               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  56/  76] blk.4.attn_output.weight             - [   512,    512,      1,      1], type =    f16, converting to    q6_K size = 0.50 MiB -> 0.21 MiB
+[  57/  76] blk.4.attn_qkv.bias                  - [  1536,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  58/  76] blk.4.attn_qkv.weight                - [   512,   1536,      1,      1], type =    f16, converting to    q8_0 size = 1.50 MiB -> 0.80 MiB
+[  59/  76] blk.4.ffn_down.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  60/  76] blk.4.ffn_down.weight                - [  2048,    512,      1,      1], type =    f16, converting to    q8_0 size = 2.00 MiB -> 1.06 MiB
+[  61/  76] blk.4.ffn_norm.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  62/  76] blk.4.ffn_norm.weight                - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  63/  76] blk.4.ffn_up.bias                    - [  2048,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  64/  76] blk.4.ffn_up.weight                  - [   512,   2048,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+[  65/  76] blk.5.attn_norm.bias                 - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  66/  76] blk.5.attn_norm.weight               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  67/  76] blk.5.attn_output.bias               - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  68/  76] blk.5.attn_output.weight             - [   512,    512,      1,      1], type =    f16, converting to    q6_K size = 0.50 MiB -> 0.21 MiB
+[  69/  76] blk.5.attn_qkv.bias                  - [  1536,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  70/  76] blk.5.attn_qkv.weight                - [   512,   1536,      1,      1], type =    f16, converting to    q8_0 size = 1.50 MiB -> 0.80 MiB
+[  71/  76] blk.5.ffn_down.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  72/  76] blk.5.ffn_down.weight                - [  2048,    512,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+[  73/  76] blk.5.ffn_norm.bias                  - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  74/  76] blk.5.ffn_norm.weight                - [   512,      1,      1,      1], type =    f32, size = 0.00 MiB
+[  75/  76] blk.5.ffn_up.bias                    - [  2048,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  76/  76] blk.5.ffn_up.weight                  - [   512,   2048,      1,      1], type =    f16, converting to    q6_K size = 2.00 MiB -> 0.82 MiB
+llama_model_quantize_impl: model size  =   134.41 MiB (16.0093 BPW)
+llama_model_quantize_impl: quant size  =    44.22 MiB ( 5.2671 BPW)
+
+llama_quantize: quantize time =  2898.85 ms
+llama_quantize:    total time =  2898.85 ms

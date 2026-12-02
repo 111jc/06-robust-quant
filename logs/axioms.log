@@ -1,0 +1,3 @@
+'RobustQuant.plans_complete' depends on axioms: [propext, Quot.sound]
+'RobustQuant.best_spec' depends on axioms: [propext, Quot.sound]
+'RobustQuant.robust_proxy_optimal' depends on axioms: [propext, Quot.sound]

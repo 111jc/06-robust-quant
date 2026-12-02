@@ -1,0 +1,26 @@
+{
+  "source_ids": [
+    "code-cal-000",
+    "wiki-cal-000",
+    "zh-cal-000",
+    "code-cal-001",
+    "wiki-cal-001",
+    "zh-cal-001",
+    "code-cal-002",
+    "wiki-cal-002",
+    "zh-cal-002",
+    "code-cal-003",
+    "wiki-cal-003",
+    "zh-cal-003",
+    "code-cal-004",
+    "wiki-cal-004",
+    "zh-cal-004",
+    "code-cal-005",
+    "wiki-cal-005",
+    "zh-cal-005"
+  ],
+  "original_input_tokens": 1152,
+  "retokenized_without_special": 1168,
+  "sha256": "e0648e7d00b4b154a94dbda4a72f58222a16d5830258243cb15ec78169f5acfc",
+  "chunk_length": 64
+}

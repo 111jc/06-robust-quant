@@ -1,0 +1,18 @@
+{
+  "utc_before_test": "2026-12-02T08:20:01.582770+00:00",
+  "files": {
+    "PREREGISTRATION.md": "e918a5330c5aff7d8d8c963ffde57f5a7cbcb19d7aeb563faeaf31cbb5b755cf",
+    "protocol-addendum.md": "6681ee3bf7990259a80f1eae77521da62cf1571e7bb672158e93f0520ff24979",
+    "configs/continuation.md": "f1a4300c476825ee7de14080967e6c4ecd0539a166037b1aea934aa7c4ecf078",
+    "configs/pilot.json": "0dc9202282d2ef0878d94ee1d252c3a3222e6d6ad9ba63e89a6d0feaa23ee8c3",
+    "configs/sources.json": "04a5cf5eca60625ce8d6fa6595cc461d64fa8a3c91db30218048645d79917afc",
+    "data/pilot/manifest.csv": "1bac9e690bfcd0551daf69a425021ee0c6b11e97ac43aa2bd9afa39bbfb36c37",
+    "results/pilot/checks.json": "ad96d28c8cdaed8472f422cd14dd318f7ff5e23ea49f89b8b8c80c34e83276f8",
+    "results/pilot/plans.csv": "d3f4340640eda0f54946d7921dfdcae1e669127b88804c40a39900d51c3039e5",
+    "results/pilot/sensitivity.csv": "e7195be14817f52bfcca3d75583d05fa22f4c3bc4e2938235c5a36446e57f25b",
+    "results/pilot/models.csv": "b510782ae1457d4b67a20d1326707e02009027d9490af04ac0447ad7af26b553",
+    "results/pilot/mean-field-docs.csv": "3a9a5dbcba79a2d547f26503f3d0c31654b529df32bdb1fb1e6c2786983b7676",
+    "results/pilot/dev-docs.csv": "1547b8aa6cbd62949b9c99859bec59b79c7f25f315a490cf49dc11b6bb1c6c3d",
+    "results/pilot/byte-model.json": "efdc561a9b9414d15a7ef91efe51a68fec0d493fe666584a4ff3e5ea2d7aacaa"
+  }
+}

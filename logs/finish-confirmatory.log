@@ -1,0 +1,33 @@
+mean-field layer 0, distinct prefixes 1
+mean-field layer 1, distinct prefixes 3
+mean-field layer 2, distinct prefixes 7
+mean-field layer 3, distinct prefixes 8
+mean-field layer 4, distinct prefixes 10
+mean-field layer 5, distinct prefixes 10
+formal plan sealed
+holdout f16 55.99s
+holdout 333333 40.70s
+holdout 333444 35.26s
+holdout 334443 32.93s
+holdout 334446 30.16s
+holdout 343443 33.58s
+holdout 444444 38.64s
+holdout 444446 31.24s
+holdout 444464 24.70s
+holdout 444666 24.83s
+holdout 446664 24.86s
+holdout 666666 24.49s
+holdout auto-high 22.87s
+holdout auto-low 26.12s
+holdout auto-primary 25.44s
+holdout auto-uniform4 25.88s
+holdout preset 26.22s
+heldout probe s0-3 30.46s
+heldout probe s0-4 32.04s
+heldout probe s0-6 35.58s
+heldout probe s1-3 32.42s
+heldout probe s1-4 35.81s
+heldout probe s1-6 30.45s
+heldout probe s2-3 31.15s
+heldout probe s2-4 31.98s
+heldout probe s2-6 34.04s

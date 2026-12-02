@@ -1,0 +1,11 @@
+ℹ [2/7] Replayed RobustQuant
+info: .\.\.\.\RobustQuant.lean:91:0: 'RobustQuant.plans_complete' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\RobustQuant.lean:92:0: 'RobustQuant.best_spec' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\RobustQuant.lean:93:0: 'RobustQuant.robust_proxy_optimal' depends on axioms: [propext, Quot.sound]
+ℹ [4/7] Replayed MeasuredPilot
+info: .\.\.\.\MeasuredPilot.lean:68:0: 'MeasuredPilot.selected_by_enumeration' does not depend on any axioms
+info: .\.\.\.\MeasuredPilot.lean:69:0: 'MeasuredPilot.optimal' depends on axioms: [propext, Quot.sound]
+ℹ [6/7] Replayed MeasuredConfirmatory
+info: .\.\.\.\MeasuredConfirmatory.lean:68:0: 'MeasuredConfirmatory.selected_by_enumeration' does not depend on any axioms
+info: .\.\.\.\MeasuredConfirmatory.lean:69:0: 'MeasuredConfirmatory.optimal' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

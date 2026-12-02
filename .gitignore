@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 formal/.lake/
 *.partial
+logs/cmake-*.log

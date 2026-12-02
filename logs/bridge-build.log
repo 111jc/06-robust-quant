@@ -1,0 +1,32 @@
+["g++", "-std=c++17", "-O2", "-shared", "-static-libgcc", "-static-libstdc++", "scripts/bridge.cpp", "-Icache\\tools\\llama.cpp-171527522610996f5f0acf12334e185156ca8f44\\include", "-Icache\\tools\\llama.cpp-171527522610996f5f0acf12334e185156ca8f44\\ggml\\include", "cache\\bin\\llama.dll", "cache\\bin\\ggml.dll", "cache\\bin\\ggml-base.dll", "-o", "cache\\bin\\rq-bridge.dll"]
+scripts/bridge.cpp: In destructor 'Model::~Model()':
+scripts/bridge.cpp:18:42: warning: 'void llama_batch_free(llama_batch)' is deprecated: use llama_batch_ext_free instead [-Wdeprecated-declarations]
+   18 |         if (batch.token) llama_batch_free(batch);
+      |                          ~~~~~~~~~~~~~~~~^~~~~~~
+In file included from scripts/bridge.cpp:1:
+cache\tools\llama.cpp-171527522610996f5f0acf12334e185156ca8f44\include/llama.h:988:31: note: declared here
+  988 |     DEPRECATED(LLAMA_API void llama_batch_free(struct llama_batch batch),
+      |                               ^~~~~~~~~~~~~~~~
+cache\tools\llama.cpp-171527522610996f5f0acf12334e185156ca8f44\include/llama.h:30:36: note: in definition of macro 'DEPRECATED'
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+scripts/bridge.cpp: In function 'Model* open_model(const char*, int, int, int, int, int)':
+scripts/bridge.cpp:59:32: warning: 'llama_batch llama_batch_init(int32_t, int32_t, int32_t)' is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]
+   59 |     m->batch = llama_batch_init(batch_size, 0, 1);
+      |                ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+cache\tools\llama.cpp-171527522610996f5f0acf12334e185156ca8f44\include/llama.h:981:45: note: declared here
+  981 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(
+      |                                             ^~~~~~~~~~~~~~~~
+cache\tools\llama.cpp-171527522610996f5f0acf12334e185156ca8f44\include/llama.h:30:36: note: in definition of macro 'DEPRECATED'
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+scripts/bridge.cpp: In function 'int forward(Model*, const int*, int, int, int)':
+scripts/bridge.cpp:80:30: warning: 'int32_t llama_decode(llama_context*, llama_batch)' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+   80 |     int status = llama_decode(m->ctx, m->batch);
+      |                  ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+cache\tools\llama.cpp-171527522610996f5f0acf12334e185156ca8f44\include/llama.h:1014:34: note: declared here
+ 1014 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |                                  ^~~~~~~~~~~~
+cache\tools\llama.cpp-171527522610996f5f0acf12334e185156ca8f44\include/llama.h:30:36: note: in definition of macro 'DEPRECATED'
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~

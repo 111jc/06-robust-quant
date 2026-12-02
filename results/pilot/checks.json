@@ -1,0 +1,20 @@
+{
+  "synthetic_mean_winner": [
+    8,
+    [
+      3
+    ],
+    1
+  ],
+  "synthetic_robust_winner": [
+    4,
+    [
+      4
+    ],
+    1
+  ],
+  "negative_log_likelihood_and_forward_kl": "passed",
+  "ties_infeasible_exact_boundary": "passed",
+  "native_and_assembled_mixed_sha256": "2b4c62677e800b6ef7bf1eaba42ff2798f8a9cc9b756d7989600e5b6a2199e55",
+  "input_manifest_rows_verified": 154
+}

@@ -1,0 +1,48 @@
+load_backend: loaded RPC backend from D:\大模型研究\06-robust-quant\cache\bin\ggml-rpc.dll
+load_backend: loaded CPU backend from D:\大模型研究\06-robust-quant\cache\bin\ggml-cpu-zen4.dll
+version: 1.1.0-dev (build 12774, commit 171527522)
+built with Clang 22.1.8 for Windows x86_64
+llama_quantize: quantizing 'cache/models/f16.gguf' to 'cache/models/auto-primary.gguf' as F16 using 4 threads
+llama_model_loader: loaded meta data with 35 key-value pairs and 76 tensors from cache/models/f16.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = gptneox
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Pythia 70m Deduped
+llama_model_loader: - kv   3:                           general.finetune str              = deduped
+llama_model_loader: - kv   4:                           general.basename str              = pythia
+llama_model_loader: - kv   5:                         general.size_label str              = 70M
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                               general.tags arr[str,3]       = ["pytorch", "causal-lm", "pythia"]
+llama_model_loader: - kv   8:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv   9:                           general.datasets arr[str,1]       = ["EleutherAI/the_pile_deduplicated"]
+llama_model_loader: - kv  10:                     gptneox.context_length u32              = 2048
+llama_model_loader: - kv  11:                   gptneox.embedding_length u32              = 512
+llama_model_loader: - kv  12:                        gptneox.block_count u32              = 6
+llama_model_loader: - kv  13:                gptneox.feed_forward_length u32              = 2048
+llama_model_loader: - kv  14:               gptneox.rope.dimension_count u32              = 16
+llama_model_loader: - kv  15:               gptneox.attention.head_count u32              = 8
+llama_model_loader: - kv  16:              gptneox.use_parallel_residual bool             = true
+llama_model_loader: - kv  17:       gptneox.attention.layer_norm_epsilon f32              = 0.000010
+llama_model_loader: - kv  18:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  19:                         tokenizer.ggml.pre str              = olmo
+llama_model_loader: - kv  20:                      tokenizer.ggml.tokens arr[str,50304]   = ["<|endoftext|>", "<|padding|>", "!",...
+llama_model_loader: - kv  21:                  tokenizer.ggml.token_type arr[i32,50304]   = [3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  22:                      tokenizer.ggml.merges arr[str,50009]   = ["Ġ Ġ", "Ġ t", "Ġ a", "h e", "i n...
+llama_model_loader: - kv  23:                tokenizer.ggml.bos_token_id u32              = 0
+llama_model_loader: - kv  24:                tokenizer.ggml.eos_token_id u32              = 0
+llama_model_loader: - kv  25:            tokenizer.ggml.unknown_token_id u32              = 0
+llama_model_loader: - kv  26:               general.quantization_version u32              = 2
+llama_model_loader: - kv  27:                          general.file_type u32              = 1
+llama_model_loader: - kv  28:                                general.url str              = https://huggingface.co/mradermacher/p...
+llama_model_loader: - kv  29:              mradermacher.quantize_version str              = 2
+llama_model_loader: - kv  30:                  mradermacher.quantized_by str              = mradermacher
+llama_model_loader: - kv  31:                  mradermacher.quantized_at str              = 2024-09-08T04:02:00+02:00
+llama_model_loader: - kv  32:                  mradermacher.quantized_on str              = backup1
+llama_model_loader: - kv  33:                         general.source.url str              = https://huggingface.co/EleutherAI/pyt...
+llama_model_loader: - kv  34:                  mradermacher.convert_type str              = hf
+llama_model_loader: - type  f32:   50 tensors
+llama_model_loader: - type  f16:   26 tensors
+
+llama_model_quantize: failed to quantize: --target-bpw/--target-size require an imatrix but none was provided
+
+llama_quantize: failed to quantize model from 'cache/models/f16.gguf'

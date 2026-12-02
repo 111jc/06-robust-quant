@@ -1,0 +1,18 @@
+{
+  "utc_before_test": "2026-12-02T08:52:33.506013+00:00",
+  "files": {
+    "PREREGISTRATION.md": "e918a5330c5aff7d8d8c963ffde57f5a7cbcb19d7aeb563faeaf31cbb5b755cf",
+    "protocol-addendum.md": "6681ee3bf7990259a80f1eae77521da62cf1571e7bb672158e93f0520ff24979",
+    "configs/continuation.md": "f1a4300c476825ee7de14080967e6c4ecd0539a166037b1aea934aa7c4ecf078",
+    "configs/confirmatory.json": "d9df522bcba33ccd5aacd3e6c27b1184e437deac56d9060f624eee20ae5224d4",
+    "configs/sources.json": "04a5cf5eca60625ce8d6fa6595cc461d64fa8a3c91db30218048645d79917afc",
+    "data/confirmatory/manifest.csv": "3e7a8dc5ddf010246eb1bfe502625724a68a396b17dab64ab1ce2d98c50c5072",
+    "results/confirmatory/checks.json": "3608b9fdc80ed62af5d81050cb7439c46f991bb6e6b6fe7b5fe1fe1210a9b4cd",
+    "results/confirmatory/plans.csv": "efe0f84afbb6f61ba890b5e113c9c919f9b97629fad8c2151eaf05397dd71e78",
+    "results/confirmatory/sensitivity.csv": "bab549b7f4785801a6488464831f19aaaa836374dda3b0c384670fcaac3e3298",
+    "results/confirmatory/models.csv": "8dbb959d4ddabda4807aca3a52fde972c9e2cc5521b85293389d6969b216fee1",
+    "results/confirmatory/mean-field-docs.csv": "2653dd99f57d36ed25c303df575688fa9866c98642671673d36e7965c9c8b305",
+    "results/confirmatory/dev-docs.csv": "4b948ed826ba9cbd3a46178cd21cb5568546dfe6b83561f30ea9d870e696b947",
+    "results/confirmatory/byte-model.json": "efdc561a9b9414d15a7ef91efe51a68fec0d493fe666584a4ff3e5ea2d7aacaa"
+  }
+}

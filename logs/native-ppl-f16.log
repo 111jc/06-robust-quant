@@ -1,0 +1,11 @@
+["cache\\bin\\llama-perplexity.exe", "-m", "cache\\models\\f16.gguf", "-f", "cache\\pilot\\imatrix-input.txt", "-ngl", "0", "-c", "64", "-b", "64", "-ub", "64", "-t", "4", "-tb", "4", "--chunks", "2"]
+0.00.309.091 I cmn          init: llama threadpool init, n_threads = 4
+0.00.377.696 I 
+0.00.377.932 I system_info: n_threads = 4 (n_threads_batch = 4) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.378.095 I perplexity: tokenizing the input ..
+0.00.380.334 I perplexity: tokenization took 2.227 ms
+0.00.380.563 I perplexity: calculating perplexity over 2 chunks, n_ctx=64, batch_size=64, n_seq=1
+0.00.423.231 I perplexity: 0.04 seconds per pass - ETA 0.00 minutes
+[1]25.8192,[2]64.1593,
+0.00.471.125 I Final estimate: PPL = 64.1593 +/- 28.65619
+

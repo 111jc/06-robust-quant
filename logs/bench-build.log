@@ -1,0 +1,1 @@
+["g++", "-std=c++17", "-O2", "-static-libgcc", "-static-libstdc++", "scripts/bench_worker.cpp", "cache\\bin\\rq-bridge.dll", "-lpsapi", "-o", "cache\\bin\\rq-bench.exe"]

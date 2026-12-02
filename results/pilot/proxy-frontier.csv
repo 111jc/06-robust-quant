@@ -1,0 +1,9 @@
+budget,method,model,feasible,pareto_efficient,ties_at_min,rounded_objective,gap_to_next_distinct,worst_calibration_domain
+low,robust,334443,48,2,1,438339919,5359650,code
+low,mean,333444,48,2,1,1209488593,13570043,code
+uniform4,robust,444444,235,1,1,309476507,13517764,code
+uniform4,mean,444444,235,1,1,834043131,35955757,code
+primary,robust,444446,421,1,1,235268248,39758389,code
+primary,mean,444446,421,1,1,643872330,88022184,code
+high,robust,444666,701,1,1,176663142,8180726,code
+high,mean,444666,701,1,1,463572322,27127925,code

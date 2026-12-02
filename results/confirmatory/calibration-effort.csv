@@ -1,0 +1,5 @@
+method,cal_docs,model_configurations,document_forwards,details
+robust and mean (shared),72,19,1368,18 isolated candidates plus the reusable F16 reference
+MixQuant adaptation,72,156,11232,"distinct (layer,prefix) x (F16 plus three candidates); block output consumed"
+native preset,0,0,0,weight-only preset
+native target-size,72,1,72,n consecutive 64-token imatrix chunks; format scoring and encoding additional
