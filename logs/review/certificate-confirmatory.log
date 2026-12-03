@@ -1,0 +1,2 @@
+'MeasuredConfirmatory.selected_by_enumeration' does not depend on any axioms
+'MeasuredConfirmatory.optimal' depends on axioms: [propext, Quot.sound]

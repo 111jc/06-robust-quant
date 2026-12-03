@@ -1,6 +1,6 @@
 # 数据、权重与许可
 
-原创实验代码、Lean 源码、手稿和本库制作的图表采用仓库根目录的 MIT 许可。开源提交只包含文档标识、哈希、结果与获取脚本。原始语料、可逆 token 序列、模型和二进制在被 Git 忽略的 cache 中。
+原创实验代码、Lean 源码及实验记录采用 MIT。双语终审稿、论文 TeX 正文和原创图表采用 CC BY 4.0，保留此前授予的 MIT 权利。公开研究数据包含文档标识、哈希与测量。原始语料、可逆 token 序列、模型和外部二进制由获取脚本重建并保存在本地缓存。[许可范围及正文](LICENSES/README.md)
 
 | 材料 | 来源、许可及再获取方式 |
 |---|---|
@@ -10,3 +10,4 @@
 | CPython 代码 | v3.13.1 的 Lib 目录，适用 PSF License v2 及历史和逐文件的第三方条款。脚本按提交下载原始归档，发布清单保留文件路径。 [源码与许可](https://github.com/python/cpython/blob/v3.13.1/LICENSE) |
 | 未校准英文书籍 | NLTK data 打包的 Project Gutenberg 选集，其 README 保留来源说明。公版状态有地域差异，Gutenberg 名称与电子书分发另有条款。脚本从固定打包版本获取。 [归档](https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/gutenberg.zip) · [Gutenberg 条款](https://www.gutenberg.org/policy/permission.html) |
 | llama.cpp / Lean | llama.cpp 为 MIT。Lean 4 发布版为 Apache-2.0，附带依赖保留各自许可。获取脚本核对原始发布包哈希。Python 第三方包按各项目许可证安装。 [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/171527522610996f5f0acf12334e185156ca8f44/LICENSE) · [Lean 4](https://github.com/leanprover/lean4/blob/v4.11.0/LICENSE) |
+| TeX 版式与字体 | 使用发行版的 IEEEtran、TeX Gyre Termes、Latin Modern 和 Fandol。PDF 中带嵌入字形，字体源文件由相应 TeX 发行版按各自许可提供。 [IEEEtran](https://ctan.org/pkg/ieeetran) · [TeX Gyre](https://ctan.org/pkg/tex-gyre) · [Latin Modern](https://ctan.org/pkg/lm) · [Fandol](https://ctan.org/pkg/fandol) |

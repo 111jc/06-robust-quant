@@ -1,0 +1,105 @@
+{
+  "manifest_matches": {
+    "pilot": true,
+    "confirmatory": true
+  },
+  "plan_tables_exact": {
+    "plans.csv": true,
+    "sensitivity.csv": true,
+    "enumeration.csv": true,
+    "byte-model.json": true
+  },
+  "model_hash_matches": {
+    "333333": true,
+    "333444": true,
+    "334443": true,
+    "334446": true,
+    "343443": true,
+    "444444": true,
+    "444446": true,
+    "444464": true,
+    "444666": true,
+    "446664": true,
+    "666666": true,
+    "auto-high": true,
+    "auto-low": true,
+    "auto-primary": true,
+    "auto-uniform4": true,
+    "f16": true,
+    "preset": true
+  },
+  "forward_checks": {
+    "f16": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    },
+    "444446": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    },
+    "444464": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    },
+    "preset": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    },
+    "auto-primary": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    },
+    "334443": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    },
+    "333444": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    },
+    "334446": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    },
+    "444444": {
+      "documents": 290,
+      "maximum_absolute_error": {
+        "nll": 0.0,
+        "delta_nll": 0.0,
+        "kl": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "bilingual_fragments_checked": 70,
+  "editions": {
+    "en": {
+      "pages": 4,
+      "text_chars_per_page": [
+        4672,
+        5224,
+        4895,
+        1205
+      ],
+      "embedded_fonts": [
+        "/AKHCZK+CMMI10",
+        "/BMQQDV+DejaVuSans",
+        "/BZIVMZ+TeXGyreTermes-BoldItalic-Identity-H",
+        "/CAFSZL+CMSY10",
+        "/DDIEWW+CMR10",
+        "/DZGKAF+CMMI9",
+        "/FKPJSN+CMR7",
+        "/FZDNHS+CMMI6",
+        "/GCWXDV+DejaVuSans-Oblique",
+        "/GJMHKB+CMSY6",
+        "/IHAIZV+TeXGyreTermes-Regular-Identity-H",
+        "/IXFAWU+TeXGyreTermes-Bold-Identity-H",
+        "/JAGKKY+CMSY7",
+        "/KPXLOM+CMEX10",
+        "/NITCSQ+CMSY8",
+        "/NOMARO+CMMI5",
+        "/PVTTLK+MSBM10",
+        "/TQTHRL+TeXGyreTermes-Italic-Identity-H",
+        "/UBBQTN+CMR8",
+        "/UTACNV+CMMI8",
+        "/VDVGTR+CMMI7",
+        "/YEUUOC+LMMono10-Regular-Identity-H"
+      ],
+      "pdf_sha256": "d2f63f5820a25b3193a23b370868f2012029b06d5a15f544bd9d023ff72feaf9"
+    },
+    "zh": {
+      "pages": 3,
+      "text_chars_per_page": [
+        2535,
+        2880,
+        2737
+      ],
+      "embedded_fonts": [
+        "/AKHCZK+TeXGyreTermes-Italic-Identity-H",
+        "/BMQQDV+DejaVuSans",
+        "/BZIVMZ+TeXGyreTermes-Regular-Identity-H",
+        "/CAFSZL+CMMI10",
+        "/DDIEWW+CMMI7",
+        "/DZGKAF+CMMI8",
+        "/FKPJSN+CMSY10",
+        "/FZDNHS+CMEX10",
+        "/GCWXDV+DejaVuSans-Oblique",
+        "/GJMHKB+CMMI6",
+        "/GQYLQL+CMR8",
+        "/IHAIZV+FandolSong-Regular-Identity-H",
+        "/IXFAWU+FandolKai-Regular-Identity-H",
+        "/JAGKKY+CMR7",
+        "/KPXLOM+CMSY7",
+        "/LPOGEQ+CMSY8",
+        "/NITCSQ+CMMI9",
+        "/NOMARO+MSBM10",
+        "/PVTTLK+CMR10",
+        "/TQTHRL+TeXGyreTermes-Bold-Identity-H",
+        "/UBBQTN+CMSY6",
+        "/UTACNV+CMMI5",
+        "/VDVGTR+LMMono10-Regular-Identity-H",
+        "/YEUUOC+FandolSong-Bold-Identity-H"
+      ],
+      "pdf_sha256": "56341ad0a1da236eb2566da28d379824f7fc3f9a826438a2069f0529d67fbe6e"
+    }
+  }
+}

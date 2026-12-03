@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite this version for the bilingual research report, code, certificates and experimental records."
+type: software
+title: "Worst-Domain or Mean Calibration Loss at a Fixed GGUF File Budget? — Reproduction Package"
+authors:
+  - family-names: Liang
+    given-names: Jiacong
+version: "v1.0.0"
+date-released: "2026-12-03"
+repository-code: "https://github.com/111jc/06-robust-quant"
+url: "https://github.com/111jc/06-robust-quant/releases/tag/v1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "A paired three-domain CPU study of native mixed-precision GGUF allocation on Pythia-70M-deduped. The two proxy objectives selected an identical file at the primary byte cap. Includes bilingual reports, raw metrics, document manifests, reproduction scripts and Lean certificates."
+keywords:
+  - mixed-precision quantization
+  - GGUF
+  - domain robustness
+  - reproducibility

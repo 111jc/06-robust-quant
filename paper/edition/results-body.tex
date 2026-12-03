@@ -1,0 +1,63 @@
+\section{\D{Results and Discussion}{结果与讨论}}
+
+\D{At the 49,115,872-byte preset cap, only one of the 421 feasible plans was Pareto efficient in the three rounded proxy sums. Both selectors chose 444446, written in input-to-output order. The exact-size slice at 48,980,704 bytes yielded the same selection. Code had the largest calibration sum, whereas Wikipedia had the largest test NLL increase (Table~\ref{tab:quality}). The zero-width interval for the primary contrast follows from identical predictions on every document. It carries no information about other calibration samples. The pilot also selected 444446, with worst test increase 0.4463.}
+{在预设的 49,115,872 字节上限下，421 个可行计划中仅一个在三个舍入代理和上不受其他计划支配。两种目标均选中按输入至输出顺序书写的 444446。严格限定在 48,980,704 字节切片上，选择仍相同。校准和最大的是代码，真实测试 NLL 增量最大的是维基（表~\ref{tab:quality}）。主比较的零宽区间来自每篇文档预测相同，不能衡量更换校准样本的变异。先导也选中 444446，其最大测试增量为 0.4463。}
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{3.3pt}
+\caption{\D{Actual budget and selected plans. Numbered strings give one width per block.}{实际预算与所选计划。六位数字逐块给出格式。}}
+\label{tab:caps}
+\begin{tabular}{rllrr}
+\toprule $B$ \D{(bytes)}{（字节）}&$p_{\max}$&$p_{\rm mean}$&$T$&95\% CI\\\midrule
+\BudgetRows\bottomrule
+\end{tabular}
+\end{table}
+\D{At the tightest cap, both plans fit exactly but the largest held-out increase was 0.0136 higher for the worst-domain selector. At the uniform-Q4 cap its point estimate was 0.0279 lower. Both intervals cross zero (Table~\ref{tab:caps} and Fig.~\ref{fig:budget}). Across these caps, the data do not establish a consistent benefit. At the primary cap, both primary selectors outperform the MixQuant adaptation by the same 0.0537 nat/token. This comparison cannot attribute that difference to the choice of aggregation.}
+{在最紧上限下，两个文件大小恰好相等，最坏域法的最大测试增量反而高 0.0136。以块内统一 Q4 文件为上限时，其点估计低 0.0279。两个区间均跨零（表~\ref{tab:caps}、图~\ref{fig:budget}），这些预算下的结果不足以支持稳定改善。主预算下，两种主方法相对 MixQuant 适配均低 0.0537 nat/token，此差值无法归因于跨域聚合目标。}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.96\columnwidth]{budget-effect.pdf}
+\caption{\D{Paired differences in worst-domain NLL by cap (decimal MB). Lines span the document-bootstrap 95\% interval. Shading marks the preregistered $\pm0.02$ nat/token band.}{按上限（十进制 MB）比较最大域 NLL 配对差。线段为文档 bootstrap 的 95\% 区间，阴影为预定的 $\pm0.02$ nat/token 范围。}}
+\label{fig:budget}
+\end{figure}
+
+\D{We measured isolated and joint KL on the same independent test documents. In Table~\ref{tab:add}, $S_C$ and $S_T$ are the sums of isolated-block mean KL on calibration and test data, $E$ is the held-out KL of quantizing only the exterior tensors, and $J$ is the deployed model's held-out KL. The residual $J-S_T-E$ was negative in all domains. Its paired 95\% intervals were $[-0.0746,-0.0631]$, $[-0.0836,-0.0599]$ and $[-0.0739,-0.0606]$ in table order. Additivity is measurably imperfect even after allowing for exterior error.}
+{在相同的独立测试文档上分别测量隔离与联合 KL。表~\ref{tab:add} 中，$S_C$、$S_T$ 分别为校准和测试单块均值之和，$E$ 为仅量化块外张量的测试 KL，$J$ 为部署模型的测试联合 KL。残差 $J-S_T-E$ 三域均为负，按表内域序的配对 95\% 区间分别为 $[-0.0746,-0.0631]$、$[-0.0836,-0.0599]$、$[-0.0739,-0.0606]$。即使计入块外误差，实测联合值仍与可加预测有差异。}
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\D{KL decomposition for plan 444446 (nat/token).}{计划 444446 的 KL 分解（nat/token）。}}
+\label{tab:add}
+\begin{tabular}{lrrrrr}\toprule
+\D{Domain}{领域}&$S_C$&$S_T$&$E$&$J$&$J-S_T-E$\\\midrule
+\ResidualRows\bottomrule\end{tabular}
+\end{table}
+
+\D{Adding the domains in fixed Wiki--Chinese--code order gave 444446 at the primary cap for one, two and three domains, both with fixed documents per domain and with a fixed total. Correcting the proxy for joint Q3 assignments at block pairs (0,1), (2,3) and (4,5) also left the selected plan unchanged. The two-book expanded out-of-domain mean NLL increase was 0.3812 for that plan.}
+{按维基、中文、代码的固定顺序纳入一、二、三个域，在每域文档数固定及总量固定两组消融中，主预算均选出 444446。对块对 (0,1)、(2,3)、(4,5) 同选 Q3 的计划修正代理后仍选出同一文件。正式域外两本书上，该计划的平均 NLL 增量为 0.3812。}
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{\D{Physical file size, process loading peak and median CPU elapsed time. PP is prefill for 64 tokens. TG is decode per token.}{文件大小、进程加载峰值与 CPU 中位耗时。PP 为 64-token 预填充，TG 为每 token 解码。}}
+\label{tab:cost}
+\begin{tabular}{lrrrr}\toprule
+\D{Plan}{计划}&\D{Bytes}{字节}&MiB&PP (ms)&TG (ms)\\\midrule
+\CostRows\bottomrule\end{tabular}
+\end{table}
+\D{Relative to F16, the selected file is 65.7\% smaller, the loading peak is 53.0\% lower, and median prefill and decode times are 45.6\% and 28.9\% shorter (Table~\ref{tab:cost}). Against Q4\_K\_M the paired differences in median time were $+0.37$ ms for prefill (95\% interval $[-7.62,13.25]$) and $-0.82$ ms/token for decode ($[-3.71,4.00]$). Host CPU utilization including the benchmark had a median of 100\%.}
+{相对 F16，所选文件缩小 65.7\%，加载峰值降低 53.0\%，预填充与解码中位耗时分别缩短 45.6\%、28.9\%（表~\ref{tab:cost}）。相对 Q4\_K\_M，预填充中位耗时配对差为 $+0.37$ ms（95\% 区间 $[-7.62,13.25]$），解码差为 $-0.82$ ms/token（$[-3.71,4.00]$）。包含基准进程在内的主机 CPU 利用率中位数为 100\%。}
+
+\D{The native target-size tool used Q2\_K for the output head in the pilot at the primary cap. After seeing the pilot anomaly, we swapped only the head on nine development documents. Replacing the automatic head by the preset head reduced the average NLL increase from 20.641 to 0.258. The reverse swap raised the preset value from 0.354 to 20.780. These diagnostic files have different sizes. An exploratory control making all 26 matrices Q4\_K used 41,529,568 bytes and had worst expanded increase 2.1781; it also left 7,451,136 more bytes unused than the selected plan.}
+{先导中原生目标大小工具在主预算下为输出头选用 Q2\_K。看到异常后，仅在九篇开发文档上交换输出头。将自动方案的头换成预设头，平均 NLL 增量从 20.641 降至 0.258。反向交换将预设值从 0.354 增至 20.780。交换后的文件大小不同。另一个探索性对照将全部 26 个矩阵固定为 Q4\_K，实际使用 41,529,568 字节，正式最大增量为 2.1781，比所选计划多留下 7,451,136 字节预算。}
+
+\section{\D{Limitations}{局限}}
+\D{This is one model, one deterministic split and one CPU workload. Token windows cover different text lengths across languages. NLL does not measure executable correctness or long-context generation. Disjoint study documents do not rule out pretraining overlap or shared topics. Two books support only a descriptive out-of-domain check. The bootstrap conditions on the model and calibration documents, and percentiles of a maximum can be asymmetric near domain ties. The three measured pairs cover only a subset of interactions.}
+{研究只覆盖一个模型、一次确定性划分和一种 CPU 工作负载。相同 token 数在不同语言中覆盖的文本长度不同。NLL 无法测量代码可执行正确性或长上下文生成能力。研究文档互斥仍可能存在预训练重叠或相似主题。两本书只支持描述性的域外观察。bootstrap 以给定模型和校准文档为条件，领域接近并列时最大值的百分位区间可能不对称。三个块对也只覆盖部分交互。}
+\section{\D{Conclusion}{结论}}
+\D{At the primary cap, changing the proxy aggregation could not improve the deployed file because it did not change the plan. At the two tighter caps, the plans differed and the intervals did not establish a meaningful benefit. A discriminating follow-up would fix a tighter byte slice, repeat calibration on independent documents and compare the selected files on a new paired test set.}
+{主上限下，两种代理目标给出同一份部署文件。两个较紧上限使目标选出不同计划，但区间不足以确立有意义改善。下一步可固定一个较紧的等字节切片，独立重抽校准文档，再在新的配对测试集上比较所选文件。}
+
+\section*{\D{Reproducibility and contributions}{复现与贡献}}
+\D{The public reproduction package contains pinned inputs, document hashes, per-document metrics, physical layouts, per-round timings and Lean 4.11.0 certificates. From a Windows checkout, run \texttt{./reproduce.ps1 -Mode verify -Profile confirmatory}. The repository gives separate commands for a new experiment and for recompiling both editions. Jiacong Liang supplied the research task and directed the release. OpenAI Codex assisted with implementation, experiments, formalization, drafting, translation and verification. This is an independent research report.}
+{公开复现包包含锁定的输入、文档哈希、逐文档指标、逐张量布局、逐轮耗时及 Lean 4.11.0 证书。在 Windows 检出目录执行 \texttt{./reproduce.ps1 -Mode verify -Profile confirmatory} 可复核主要结果。仓库另列完整重跑及双语编译命令。梁家聪提出研究任务并指导发布。OpenAI Codex 协助实现、实验、形式化、撰稿、翻译与核验。本文以独立研究报告发布。}
+\bibliographystyle{IEEEtran}
+\bibliography{references}

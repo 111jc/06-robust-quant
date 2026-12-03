@@ -1,0 +1,37 @@
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+warning: body.tex:31: Underfull \hbox (badness 1478) in paragraph at lines 28--31
+note: Running BibTeX on paper-en.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: body.tex:31: Underfull \hbox (badness 1478) in paragraph at lines 28--31
+warning: paper-en.bbl:28: Underfull \hbox (badness 1810) in paragraph at lines 25--28
+warning: paper-en.bbl:28: Underfull \hbox (badness 1852) in paragraph at lines 25--28
+warning: paper-en.bbl:33: Underfull \hbox (badness 1688) in paragraph at lines 30--33
+note: Rerunning TeX because "paper-en.aux" changed ...
+warning: body.tex:31: Underfull \hbox (badness 1478) in paragraph at lines 28--31
+warning: paper-en.bbl:28: Underfull \hbox (badness 1810) in paragraph at lines 25--28
+warning: paper-en.bbl:28: Underfull \hbox (badness 1852) in paragraph at lines 25--28
+warning: paper-en.bbl:33: Underfull \hbox (badness 1688) in paragraph at lines 30--33
+note: Running xdvipdfmx ...
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Writing `[project]\cache\paper-build\paper-en.log` (17.30859375 KiB)
+note: Writing `[project]\cache\paper-build\paper-en.blg` (383 B)
+note: Writing `[project]\cache\paper-build\paper-en.pdf` (88.1162109375 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Running BibTeX on paper-zh.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: paper-zh.bbl:28: Underfull \hbox (badness 1810) in paragraph at lines 25--28
+warning: paper-zh.bbl:28: Underfull \hbox (badness 1852) in paragraph at lines 25--28
+warning: paper-zh.bbl:33: Underfull \hbox (badness 1688) in paragraph at lines 30--33
+note: Rerunning TeX because "paper-zh.aux" changed ...
+warning: paper-zh.bbl:28: Underfull \hbox (badness 1810) in paragraph at lines 25--28
+warning: paper-zh.bbl:28: Underfull \hbox (badness 1852) in paragraph at lines 25--28
+warning: paper-zh.bbl:33: Underfull \hbox (badness 1688) in paragraph at lines 30--33
+note: Running xdvipdfmx ...
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Writing `[project]\cache\paper-build\paper-zh.blg` (383 B)
+note: Writing `[project]\cache\paper-build\paper-zh.log` (21.13671875 KiB)
+note: Writing `[project]\cache\paper-build\paper-zh.pdf` (302.5908203125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

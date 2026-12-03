@@ -1,0 +1,92 @@
+\usepackage{amsmath,amssymb,booktabs,graphicx,url,flushend,fontspec}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf, ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}
+\ifChinese
+\usepackage{xeCJK}
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf,
+  BoldItalicFont=FandolKai-Regular.otf]
+\renewcommand{\abstractname}{摘要}\renewcommand{\IEEEkeywordsname}{关键词}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}
+\fi
+\newcommand{\D}[2]{\ifChinese#2\else#1\fi}
+\input{tables.tex}
+\newtheorem{theorem}{\D{Theorem}{定理}}
+\begin{document}
+\title{\D{Worst-Domain or Mean Calibration Loss at a Fixed GGUF File Budget?}{固定 GGUF 文件预算下\\最坏域校准能否优于平均域校准？}}
+\author{\IEEEauthorblockN{\D{Jiacong Liang}{梁家聪（Jiacong Liang）}}
+\IEEEauthorblockA{\D{Independent research report}{独立研究报告}, 2026-12}}
+\maketitle
+
+\begin{abstract}
+\D{We assigned three native GGUF weight formats to six blocks of Pythia-70M-deduped under a 49,115,872-byte cap. The two selectors used the same isolated-block KL table and differed only in how they aggregated domains. Of 421 feasible plans, one was Pareto efficient. Both selectors produced the same 48,980,704-byte file. On 96 held-out documents per domain, increases in negative log-likelihood were 0.4408, 0.2961 and 0.3377 nat/token for English Wikipedia, Chinese Python documentation and CPython source. The paired worst-domain difference was exactly zero. Two tighter caps produced different plans, with intervals spanning zero. Relative to the standard preset, the selected file had a 0.1\% lower loading peak, 1.5\% longer prefill and 9.0\% shorter decode time on a shared CPU. Both latency-difference intervals included zero.}
+{我们在 49,115,872 字节上限下，为 Pythia-70M-deduped 的六个块选择三种原生 GGUF 格式。两种分配方法共享单块 KL 灵敏度表，只改变跨域聚合目标。421 个可行计划中仅一个在三域上不受其他计划支配，两种方法均导出同一份 48,980,704 字节文件。每域 96 篇独立测试文档上，英文维基、Python 中文文档、CPython 源码的负对数似然增量依次为 0.4408、0.2961、0.3377 nat/token。两种方法的最差域配对差严格为零。两个较紧上限产生不同计划，其区间均跨零。相对标准预设，所选文件的加载峰值低 0.1\%，共享 CPU 的预填充耗时长 1.5\%，解码耗时短 9.0\%。两项耗时差的区间均跨零。}
+\end{abstract}
+\begin{IEEEkeywords}
+\D{mixed-precision quantization, domain shift, GGUF, language models, reproducibility}
+{混合精度量化，领域偏移，GGUF，语言模型，可复现性}
+\end{IEEEkeywords}
+
+\section{\D{Introduction}{引言}}
+\D{A file that fits a deployment budget can preserve average quality while increasing errors in one language or content domain. Changing the allocator's objective can help only if the feasible plans offer a relevant trade-off and the calibration proxy predicts held-out damage. We test these two conditions separately.}
+{满足部署体积预算的文件可能保住平均质量，却损害某种语言或内容。分配目标能否改善最差域，取决于可行计划之间是否存在领域取舍，以及校准代理能否预测留出样本的退化。本文分别检验这两个条件。}
+
+\D{Our contribution is a controlled comparison at measured file sizes, a decomposition of the gap between isolated and joint KL, and a separately measured CPU workload. The experiment is small enough to enumerate every plan. Distinct plans at tighter caps provide a direct check on the interpretation of a tie at the primary cap.}
+{我们在实测文件预算下控制候选格式和求解器，拆分隔离与联合 KL 的差异，并独立计量 CPU 工作负载。模型足够小，可以穷举所有计划。较紧预算下出现的不同计划，可用于检验主预算持平的解释。}
+
+\section{\D{Related Work}{相关工作}}
+\D{MixQuant averages local distortions over randomized upstream precisions, calibrates AWQ/GPTQ parameters for anchor plans, and penalizes repeated upgrades~\cite{mixquant}. EvoPress evaluates complete compression configurations, and CoopQ models layer interactions in mixed-precision selection~\cite{evopress,coopq}. DRQ refines codes against perturbations of the activation distribution~\cite{drq}. Its uncertainty set differs from our three named text domains. QDA scores candidate recipes with output-distribution KL and checks long generations~\cite{qda}. MixLLM changes the granularity to output features and supplies dedicated inference kernels~\cite{mixllm}. Here the decision is one native weight format per residual block. We test the incremental effect of the domain aggregation rule with the other decisions held fixed.}
+{MixQuant 在随机上游精度下平均局部失真，按锚定计划拟合 AWQ/GPTQ 参数，并对连续升级施加折扣~\cite{mixquant}。EvoPress 直接评测完整压缩配置，CoopQ 在混合精度选择中建模层间交互~\cite{evopress,coopq}。DRQ 针对激活分布扰动细化整数码~\cite{drq}，其不确定集合与这里的三个具名文本域不同。QDA 用输出分布 KL 评分，并以长生成检验候选~\cite{qda}。MixLLM 按输出特征混合精度并配备专用推理内核~\cite{mixllm}。本文以残差块为单位，在其他决策一致时检验领域聚合规则的增量作用。}
+
+\input{quality-float.tex}
+\section{\D{Methods}{方法}}
+\D{We use the six residual blocks of Pythia-70M-deduped~\cite{pythia}. Every block has four eligible matrices including fused QKV. A plan $p$ assigns each block $i$ one format $p_i\in\{3,4,6\}$, denoting Q3\_K, Q4\_K or Q6\_K. Controlled deployments retain the preset's Q4\_K input embedding and Q6\_K output head. Norms and biases retain their stored types. For sensitivity measurements only, all tensors outside the isolated block use the high-precision reference. We compared all 76 stored reference tensors elementwise with the publisher's checkpoint after the documented QKV reordering and dtype conversion.}
+{采用 Pythia-70M-deduped 的六个残差块~\cite{pythia}，每块包含四个可选矩阵，其中 QKV 为合并矩阵。计划 $p$ 对每个块 $i$ 选择 $p_i\in\{3,4,6\}$，分别代表 Q3\_K、Q4\_K、Q6\_K。受控部署将输入嵌入固定为预设的 Q4\_K，输出头固定为 Q6\_K，归一化参数与偏置保留存储类型。隔离灵敏度测量时，目标块以外的所有张量取高精度参照值。按规定转换 QKV 排列和数据类型后，逐元素核对了全部 76 个参照张量与发布者检查点。}
+
+\D{For domain $d$, let $s_{ibd}$ be the mean full-vocabulary forward KL between the reference distribution $P_0$ and the distribution $P_{i,b}$ obtained by quantizing only block $i$ to format $b$. At each scored observed-text prefix $x$ we use}
+{对域 $d$，令 $s_{ibd}$ 为参照分布 $P_0$ 与仅将块 $i$ 量化为 $b$ 时的分布 $P_{i,b}$ 之间的全词表正向 KL 均值。对真实文本前缀 $x$ 的计分位置计算}
+\begin{equation}
+s_{ibd}=\mathbb E_{x\in C_d}\sum_v P_0(v\mid x)
+  \log\frac{P_0(v\mid x)}{P_{i,b}(v\mid x)} .
+\label{eq:kl}
+\end{equation}
+\D{We use nonnegative rounded integers in units of $10^{-9}$ nat, $q_{ibd}=\operatorname{round}(10^9\max(0,s_{ibd}))$. Define $L_d(p)=\sum_i q_{i,p_i,d}$. With byte cost $F(p)$ and cap $B$, the selectors are}
+{以 $10^{-9}$ nat 为单位，将非负截断后的数值舍入为整数 $q_{ibd}=\operatorname{round}(10^9\max(0,s_{ibd}))$，定义 $L_d(p)=\sum_i q_{i,p_i,d}$。设文件成本为 $F(p)$、上限为 $B$，两种选择规则为}
+\begin{align}
+ p_{\max}&\in\arg\min_{F(p)\le B}\max_d L_d(p),\label{eq:max}\\
+ p_{\rm mean}&\in\arg\min_{F(p)\le B}\sum_d L_d(p).\label{eq:mean}
+\end{align}
+\D{Equal domain weighting makes the sum and mean equivalent for selection. Ties use lexicographic order. We enumerate $3^6=729$ plans, accounting for the GGUF header, metadata, alignment, quantization scales and fixed tensors from native exports~\cite{llama}. The fixed cost is 37,552,864 bytes. Per-block costs are 1,351,680, 1,769,472 and 2,580,480 bytes, respectively. We verify final sizes and types on disk.}
+{三域等权时，总和与均值选出的计划相同。并列时按字典序选取。穷举 $3^6=729$ 个计划，依据原生导出计入 GGUF 文件头、元数据、对齐、量化 scale 和固定张量~\cite{llama}。固定成本为 37,552,864 字节，三种格式的每块成本依次为 1,351,680、1,769,472、2,580,480 字节。最终文件大小及类型以磁盘文件复核。}
+
+\begin{theorem}
+\D{Let the block count and cap be natural numbers, the width alphabet be $\{3,4,6\}$, and the supplied cost and three plan losses be natural-valued. If the finite solver returns $a$, then $a$ has the requested length, satisfies the cap, and its maximum domain loss is no greater than that of any feasible plan of that length.}
+{设块数与预算为自然数，格式集合为 $\{3,4,6\}$，给定成本及三个代理损失函数均取自然数值。若有限求解器返回 $a$，则 $a$ 具有指定长度、满足预算，且其最大域代理损失不高于同长度的任何可行计划。}
+\end{theorem}
+\D{The Lean 4 proof composes completeness of the plan list, a budget filter, and minimum selection. Kernel evaluation checks the returned primary plan for both measured integer tables. The theorem takes costs and losses as inputs. File-size equality, additivity, NLL and runtime are empirical questions.}
+{Lean 4 证明依次使用计划列表完备性、预算过滤和最小项选择。内核对两套实测整数表分别核算主计划。定理以成本和损失函数为输入。真实文件大小、可加性、NLL 与耗时均另行实测。}
+
+\section{\D{Experimental Design}{实验设置}}
+\D{We sample English WikiText-2 articles~\cite{wikitext}, translated Chinese Python library pages and CPython 3.13.1 library source. SHA-256 order fixes document assignments and interior windows. Splits group by article, page and top-level module or package, respectively. A package contributes at most one module. Each 65-token window supplies 64 inputs and the final 48 next-token targets, with context reset per document. The pilot uses 6 calibration and 32 test documents per domain. The expanded study uses 24 and 96, or 1,152 calibration and 4,608 test targets per domain. Its test documents were reserved before the pilot results. Calibration sets are nested. Of 18 held-out Gutenberg books, 16 enter the pilot and two enter the expanded study.}
+{三个主要域分别为 WikiText-2 英文维基文章~\cite{wikitext}、Python 中文库文档译文和 CPython 3.13.1 标准库源码。按 SHA-256 排序固定文档分配与内部窗口，分别按文章、页面、顶层模块或包分组。每个包至多取一个模块。每篇的 65-token 窗口提供 64 个输入，对最后 48 个次 token 计分，并重置文档上下文。先导每域校准 6 篇、测试 32 篇。正式每域校准 24 篇、测试 96 篇，对应 1,152 与 4,608 个计分位置。正式测试文档在读取先导结果前预留。两批校准集嵌套。18 本留出的 Gutenberg 英文书籍中，先导使用 16 本，正式使用其余两本。}
+
+\D{Let $\Delta_d(p)$ denote test NLL per token for $p$ minus reference NLL, evaluated on the same observed targets. The primary endpoint and signed contrast are}
+{以 $\Delta_d(p)$ 表示同一批真实目标上计划 $p$ 相对参照的每 token 测试 NLL 增量。主指标与有符号差值为}
+\begin{equation}
+ W(p)=\max_{d\in\{\rm wiki,zh,code\}}\Delta_d(p),
+ \quad T=W(p_{\max})-W(p_{\rm mean}).\label{eq:test}
+\end{equation}
+\D{A negative $T$ favors worst-domain selection. Paired, domain-stratified percentile bootstrap samples resample documents and recompute each model's maximum in every draw (5,000 pilot draws, 20,000 expanded). Intervals condition on the calibration sample. The locally frozen protocol required the upper interval endpoint below $-0.02$ nat/token for a meaningful benefit, an average-domain increase at most 0.01 over the mean selector, no budget violation and at most 10\% longer median prefill and decode. The 32-document pilot was a capacity choice; an assumed paired SD of 0.06 implied an approximate single-domain half-width of 0.021.}
+{负的 $T$ 有利于最坏域法。按域分层、按文档配对进行百分位 bootstrap，每次分别重算两个模型的最大值，先导抽样 5,000 次、正式 20,000 次。区间以当前校准样本为条件。本地冻结方案要求区间上端低于 $-0.02$ nat/token 才判为有意义改善，另要求相对平均域法的平均退化至多多 0.01、实际文件符合预算、预填充与解码中位耗时增幅均不超过 10\%。先导每域 32 篇由本机容量决定。若配对标准差为设计假设的 0.06，单域近似区间半宽为 0.021。}
+
+\D{Controlled baselines have the same exterior tensors. The MixQuant adaptation uses document-averaged block-output normalized squared error under shared random upstream contexts, ten draws per block in the expanded study (three in the pilot), actual marginal byte costs and tail penalty $\gamma=10$. Native K-quants do not fit AWQ/GPTQ anchor parameters. The two primary selectors share 1,368 requisite document forwards. The adaptation uses 11,232 block-output measurements on the same 72 documents. The native size-target allocator builds an importance matrix from these inputs after detokenizing and rechunking. It may change vocabulary matrices and choose additional formats.}
+{受控基线使用相同块外张量。MixQuant 适配在共用的随机上游上下文中，以文档平均的块输出归一化平方误差计分。正式每块抽样十次，先导三次，按实际边际字节及尾部折扣 $\gamma=10$ 升级。原生 K-quant 没有待拟合的 AWQ/GPTQ 锚定计划参数。两种主方法共享 1,368 次所需文档前向。适配方法在同一批 72 篇文档上需要 11,232 次块输出测量。原生目标大小工具将这些输入解码、重分词和分块后生成重要性矩阵，可改动词表矩阵并选用其他格式。}
+
+\D{We use llama.cpp b12774, a Ryzen 7 8845HS CPU, four threads, one sequence, context capacity 128, and batch and microbatch size 64. Each new native process loads weights and context into RAM before its first forward. We record Windows peak working set at that point. After one warmup we time a 64-token prefill and 16 individual synchronized decoder calls on fixed continuations. Randomized file order within each of 15 expanded rounds pairs measurements by round. Identical files share a measurement.}
+{系统配置为 llama.cpp b12774、Ryzen 7 8845HS CPU、四线程、单序列、上下文容量 128，批量与微批量均为 64。每个新原生进程在第一次前向前将权重及上下文装入 RAM，此时记录 Windows 进程历史峰值工作集。预热一次后，计量 64-token 预填充及 16 次逐 token 同步解码，使用相同后续 token。正式 15 轮，每轮随机交错文件顺序、按轮配对。相同文件共享一次测量。}
+
+\input{results-body.tex}
+\end{document}

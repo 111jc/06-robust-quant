@@ -1,0 +1,37 @@
+cal s0-3 22.98s
+cal s0-4 23.16s
+cal s0-6 21.94s
+cal s1-3 22.36s
+cal s1-4 25.89s
+cal s1-6 22.42s
+cal s2-3 20.75s
+cal s2-4 21.70s
+cal s2-6 22.75s
+cal s3-3 22.40s
+cal s3-4 22.44s
+cal s3-6 23.07s
+cal s4-3 22.40s
+cal s4-4 24.48s
+cal s4-6 27.15s
+cal s5-3 23.46s
+cal s5-4 27.44s
+cal s5-6 21.88s
+cal pair01 21.25s
+cal pair23 18.83s
+cal pair45 18.15s
+cal exterior 27.65s
+mean-field layer 0, distinct prefixes 1
+mean-field layer 1, distinct prefixes 3
+mean-field layer 2, distinct prefixes 7
+mean-field layer 3, distinct prefixes 8
+mean-field layer 4, distinct prefixes 10
+mean-field layer 5, distinct prefixes 10
+replayed f16 {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}
+replayed 444446 {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}
+replayed 444464 {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}
+replayed preset {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}
+replayed auto-primary {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}
+replayed 334443 {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}
+replayed 333444 {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}
+replayed 334446 {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}
+replayed 444444 {'nll': 0.0, 'delta_nll': 0.0, 'kl': 0.0}

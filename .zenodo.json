@@ -1,0 +1,11 @@
+{
+  "title": "Worst-Domain or Mean Calibration Loss at a Fixed GGUF File Budget? — Reproduction Package",
+  "creators": [{"name":"Liang, Jiacong"}],
+  "description": "Versioned software and evidence package accompanying an independent English and Chinese research report. This paired study compares worst-domain and mean-domain proxy objectives in native GGUF allocation for Pythia-70M-deduped. At the primary file-size cap both selectors produced the same executable checkpoint. The package contains both PDFs and LaTeX sources, code, document manifests, raw measurements and kernel-checked Lean certificates. Code and proofs use MIT. The bilingual papers and original figures are available under CC BY 4.0. Previously granted rights and third-party terms remain in force. Source data, external tools and model weights are retrieved separately.",
+  "upload_type": "software",
+  "version": "v1.0.0",
+  "publication_date": "2026-12-03",
+  "license": "MIT",
+  "keywords": ["mixed-precision quantization", "GGUF", "domain robustness", "reproducibility"],
+  "related_identifiers": [{"identifier":"https://github.com/111jc/06-robust-quant/tree/v1.0.0","relation":"isSupplementTo","resource_type":"software"}]
+}
